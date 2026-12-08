@@ -20,8 +20,8 @@ class TaskController extends Controller
      * Show the form for creating a new resource.
      */
     public function create()
-    {
-        //
+    {   
+    return view('tasks.create');
     }
 
     /**
@@ -29,7 +29,13 @@ class TaskController extends Controller
      */
     public function store(Request $request)
     {
-        //
+    $validated = $request->validate([
+        'title' => 'required|max:255',
+    ]);
+
+    Task::create($validated);
+
+    return redirect()->route('tasks.index');
     }
 
     /**
