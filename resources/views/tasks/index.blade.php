@@ -6,7 +6,7 @@
 </head>
 <body>
     <h1>タスク一覧</h1>
-
+    <a href="{{ route('tasks.create') }}">新規追加</a>
     <ul>
         @forelse ($tasks as $task)
             <li>{{ $task->title }}</li>
